@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25 причин любить Владичка</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--orange:#ff8a3d;
+--purple:#7b5cff;
+--blue:#7ed3ff;
+--gold1:#ffd86b;
+--gold2:#ffb300;
+--pink:#ff9ac2;
+--modal-bg:rgba(28,28,28,0.95);
+}
+
+/* Сброс */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Inter',sans-serif;color:white;overflow-x:hidden;background:#050014;}
+
+/* Космос */
+#stars{position:fixed;inset:0;z-index:0;}
+.aurora{
+position:fixed;
+inset:0;
+z-index:0;
+background:
+radial-gradient(circle at 20% 40%, #0a2a5faa, transparent 40%),
+radial-gradient(circle at 80% 30%, #2a0b5faa, transparent 40%),
+radial-gradient(circle at 60% 80%, #0f3f88aa, transparent 40%),
+linear-gradient(120deg, #050014, #0d001f, #150040);
+filter:blur(50px);
+animation:auroraMove 30s ease-in-out infinite alternate;
+}
+@keyframes auroraMove{0%{transform:translateY(-20px)}100%{transform:translateY(20px)}}
+
+/* Контент */
+#content{position:relative;z-index:2;min-height:100vh;padding-top:50px;}
+header{text-align:center;margin-bottom:20px;}
+.header-wrapper{
+  width: 100%;              /* контейнер занимает всю ширину */
+  display: flex;            /* flex-контейнер */
+  justify-content: center;  /* центр по горизонтали */
+  position: relative;
+  text-align: center;       /* центрируем текст внутри, на всякий случай */
+}
+
+.header-wrapper h1{
+  font-family:'Poppins',sans-serif;
+  font-weight:800;
+  font-size:3rem;
+  background: linear-gradient(90deg, #ff8a3d, #ff9ac2, #7b5cff, #7ed3ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  padding: 0 14px;
+
+  /* тень реально позади текста */
+  filter: drop-shadow(0 0 6px #0c003d)
+          drop-shadow(0 0 14px rgba(0,0,0,0.8));
+}
+
+.header-wrapper .highlight{
+  font-family:'Poppins',sans-serif;
+  position: relative;
+  font-size: 4rem;
+  font-weight: 800;
+
+  background: linear-gradient(180deg, #ffe27a, #ffc72c, #ffb300);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* свечение по контуру цифр */
+  filter:
+    drop-shadow(0 0 6px rgba(130, 108, 43, 0.9))
+    drop-shadow(0 0 14px rgba(123, 91, 18, 0.7))
+    drop-shadow(0 0 26px rgba(42, 28, 3, 0.45));
+}
+    
+.intro{
+  text-align: center;
+  max-width: 600px;
+  margin: 10px auto 30px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #dcd6ff;
+  opacity: 0.9;
+  padding: 0 14px;
+}
+
+/* Сетка */
+.grid{max-width:900px;margin:0 auto 40px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:14px;}
+
+/* Карточки */
+.card{
+aspect-ratio:1/1;
+border-radius:24px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;font-size:1.6rem;
+cursor:pointer;
+position:relative;
+transition:0.35s;
+box-shadow:0 10px 25px rgba(0,0,0,0.5),0 0 20px rgba(255,200,255,0.25);
+}
+.card:hover{
+transform:translateY(-6px) scale(1.06);
+box-shadow:0 18px 40px rgba(0,0,0,0.7),0 0 30px rgba(255,200,255,0.4);
+}
+.card:nth-child(odd){background:linear-gradient(135deg,#a56fff,#5db5ff);} /* более фиолетовый */
+.card:nth-child(even){background:linear-gradient(135deg,#ff8a3d,#ff9ac2);}
+.card:last-child{background:linear-gradient(135deg,#ffd86b,#ffb300);color:#3a2500;}
+
+/* Блестки */
+.sparkle{position:absolute;width:4px;height:4px;background:#fff8b0;border-radius:50%;opacity:.8;animation:sparkle 3s infinite;}
+@keyframes sparkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.4)}}
+
+/* Модалка */
+/*
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);z-index:20;}
+.modal.show{display:flex;}
+.modal-box{background:var(--modal-bg);padding:30px;border-radius:26px;max-width:420px;width:90%;text-align:center;font-size:1.2rem;position:relative;box-shadow:0 0 50px rgba(255,200,255,0.4);transform:translateY(-20px);opacity:0;transition:.35s;}
+.modal.show .modal-box{opacity:1;transform:translateY(0);}
+.close{position:absolute;top:10px;right:14px;cursor:pointer;font-size:22px;}
+*/
+.modal{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(10px);
+z-index:20;
+animation:fadeIn .35s ease;
+}
+
+.modal.show{display:flex;}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+.modal-box{
+background:linear-gradient(180deg,#1a1133,#0d0824);
+padding:34px 32px;
+border-radius:28px;
+max-width:430px;
+width:90%;
+text-align:center;
+font-size:1.25rem;
+line-height:1.6;
+position:relative;
+color:#f4f2ff;
+
+/* градиентная рамка */
+border:1px solid transparent;
+background-image:
+linear-gradient(#1a1133,#0d0824),
+linear-gradient(120deg,#ff8a3d,#ff9ac2,#7b5cff,#7ed3ff);
+background-origin:border-box;
+background-clip:padding-box,border-box;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,0.7),
+0 0 35px rgba(123,92,255,0.25),
+0 0 60px rgba(255,138,61,0.2);
+
+transform:scale(.92) translateY(20px);
+opacity:0;
+transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.show .modal-box{
+opacity:1;
+transform:scale(1) translateY(0);
+}
+
+.close{
+position:absolute;
+top:12px;
+right:16px;
+cursor:pointer;
+font-size:22px;
+opacity:.7;
+transition:.2s;
+}
+
+.close:hover{
+opacity:1;
+transform:scale(1.15);
+}
+
+/* Финальное сообщение */
+#finalMsg{text-align:center;margin-bottom:80px;font-size:1.6rem;color:#ffd86b;opacity:0;transition:.6s;text-shadow:0 0 12px #ffb300;font-weight:600;}
+
+/* Эмодзи */
+.float{
+  position: fixed;
+  opacity:.55;
+  pointer-events: none;
+  z-index: 1;
+  animation: drift linear infinite;
+}
+
+@keyframes drift{
+  0%{transform: translate(0,0);}
+  50%{transform: translate(var(--x), var(--y));}
+  100%{transform: translate(calc(var(--x)/2), calc(var(--y)/2));}
+}
+
+/* Сердечки */
+.heart{position:fixed;font-size:20px;animation:heartFly 2s forwards;z-index:21;}
+@keyframes heartFly{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}}
+
+/* Падающие звезды */
+.star{position:fixed;width:18px;height:18px;background:#ffe96b;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);pointer-events:none;z-index:21;}
+.star::after{content:"";position:absolute;width:70px;height:2px;background:linear-gradient(90deg,#ffe96b,transparent);top:50%;right:100%;}
+  
+.card:active{
+transform:scale(.96);
+}
+
+.card.opened{
+box-shadow:
+0 0 25px rgba(255,180,255,.6),
+0 0 50px rgba(123,92,255,.4);
+}
+
+#content{
+animation:pageEnter 1.2s ease;
+}
+
+@keyframes pageEnter{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+  
+body::before{
+content:"";
+position:fixed;
+width:400px;
+height:400px;
+background:radial-gradient(circle, rgba(123,92,255,0.15), transparent 60%);
+pointer-events:none;
+z-index:1;
+transform:translate(-50%,-50%);
+left:var(--mx);
+top:var(--my);
+transition:0.05s;
+}
+.progress{
+text-align:center;
+margin-bottom:18px;
+opacity:.8;
+font-size:.95rem;
+letter-spacing:.5px;
+color: #ffd86b;
+font-weight: 800;
+}
+  
+.header-wrapper, .intro, .progress, .grid, #finalMsg{
+animation:floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+  
+.cursor-star{
+position:fixed;
+width:6px;
+height:6px;
+background: #fff;
+border-radius:50%;
+pointer-events:none;
+z-index:30;
+opacity:1;
+animation:cursorStarFade .6s ease-out forwards;
+box-shadow:
+0 0 6px #fff4b6,
+0 0 12px #fff4b6;
+}
+
+@keyframes cursorStarFade{
+0%{
+opacity:1;
+transform:translate(0,0) scale(1);
+}
+100%{
+opacity:0;
+transform:translate(var(--dx), var(--dy)) scale(.4);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<canvas id="stars"></canvas>
+
+<div id="content">
+<div class="header-wrapper">
+  <h1><span class="highlight">25</span>&nbsp;причин любить Владичка</h1>
+</div>
+<p class="intro">
+Лизёныш собрала здесь маленькую галактику причин, почему Владёныш для неё особенный.<br>
+Нажимай на карточки и открывай их одну за другой 💫
+</p>
+<div class="progress">Открыто: <span id="count">0</span> / 25</div>
+<div class="grid" id="grid"></div>
+<div id="finalMsg">Это всего лишь 25 причин…<br>А их на самом деле целая бесконечность 🌠</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-box" id="modalBox">
+<div class="close" id="closeModal">✕</div>
+<div id="modalText"></div>
+</div>
+</div>
+
+<script>
+// Canvas Stars
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize(); window.addEventListener("resize",resize);
+const stars=[];
+for(let i=0;i<450;i++){
+stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,alpha:Math.random(),delta:Math.random()*0.03+0.01});
+}
+function drawStars(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(255,255,255,${s.alpha})`;
+ctx.fill();
+s.alpha+=s.delta;if(s.alpha>1||s.alpha<0)s.delta*=-1;
+s.y-=s.delta*0.2;if(s.y<0)s.y=canvas.height;
+});
+requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Floating emojis
+const emojis=["🍊","🐸", "🐷", "🦝","🍭","🍍","🍒","🍅","🥛","🫐","🏮", "🪐", "🚀", "🛰️", "☄️", "👽"];
+
+for(let i=0;i<18;i++){
+  const e=document.createElement("div");
+  e.className="float";
+  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+
+  e.style.left=Math.random()*100+"vw";
+  e.style.top=Math.random()*100+"vh";
+  e.style.fontSize=(20+Math.random()*20)+"px";
+
+  // случайная скорость анимации
+  const duration = 20 + Math.random()*20;
+  e.style.animationDuration = duration + "s";
+
+  // рандомное смещение по X и Y
+  const deltaX = (Math.random()*200 - 100) + "px"; // от -100px до +100px
+  const deltaY = (Math.random()*200 - 100) + "px"; // от -100px до +100px
+  e.style.setProperty("--x", deltaX);
+  e.style.setProperty("--y", deltaY);
+
+  document.body.appendChild(e);
+}
+
+
+// Grid & Modal
+const grid=document.getElementById("grid");
+const modal=document.getElementById("modal");
+const modalText=document.getElementById("modalText");
+const finalMsg=document.getElementById("finalMsg");
+  
+  
+const reasons=[
+  //1
+  `Владик-томадтик 🍅<br><br>
+  Я люблю тебя за то, что ты бы мог построить помидорную империю, но выбрал строить отношения со мной.
+  Зато если когда-нибудь случится томатный апокалипсис, я знаю, кто нас всех спасёт!`,
+  
+  //2
+  `Владичек-корабличек ⚓<br><br>
+  Я люблю тебя за то, какой ты очень серьёзный и сильный мужчина, 
+  грузивший тонны пшеницы на судна. Но для меня ты стал самым нежным мальчиком на свете!`,
+  
+  //3
+  `Владуля-лапуля 🥰<br><br>
+  Я люблю тебя за то, что ты потратил почти целых 25 лет, чтобы найти меня. 
+  Ты так сильно хочешь всецело любить и быть любимым. Это невероятно ценно!
+  `,
+  
+  //4
+  `Владочек-огонёчек 🧣<br><br>
+  Я люблю тебя за твою любовь к тёплым вещам: свитерам, носочкам, чулочкам... Что просишь одеваться на улицу тепло.
+  В тебе самом столько тепла, что ты сам как уютнейший пледик!
+  `,
+  
+  //5
+  `Владёныш-теннисёныш 🏓<br><br>
+  Я люблю тебя за то, что в настольном теннисе тебе нет равных. Ты обыграешь всех, но достался только мне!
+  `,
+  
+  //6
+  `Владёнок-поэтёнок 📜<br><br>
+  Люблю тебя очень, мой огонёк,<br>
+  Ты рифмами трогаешь сердце меж строк.<br><br>
+  Мысли складываешь будто заклинания,<br>
+  Что постоянно влюбляюсь твои признания.<br><br>
+  Когда ты пишешь, во мне зажигается свет,<br>
+  и я понимаю: ты мой самый любимый поэт!
+  `,
+  
+  //7
+  `
+  Владунчик-ждунчик 🍵<br><br>
+  Я люблю тебя за то, что ты целых 20 минут можешь ждать, пока остынет чай.
+  Терпеливый мужчина - редкий пятизвездочный артефакт!
+  `,
+  
+  //8
+  `Владёнок-рыцерёнок ⚜️<br><br>
+  Я люблю тебя за то, как здорово мы часами напролёт можем играть в Elden Ring вместе.
+  Даже самые сложные боссы не страшны, когда ты рядом!
+  `,
+  
+  //9
+  `Владислатор-комендатор 👮<br><br>
+  Я люблю тебя за то, что переживаешь, когда возвращаюсь домой поздно. В твоём волнении видна забота.
+  В момент твоего «После 23:00 - домой» ты звучишь как командир… и мне спокойно под твоим присмотром.
+  `,
+  
+  //10
+  `
+  Владёнок-котёнок 🐱<br><br>
+  Я люблю тебя за твою оригинальность и чувство юмора. Назвать кота Мышичем - это гениально! А также Кисычем, и крысычем, и сосисычем...
+  `,
+  
+  //11
+  `Владёнок-цыплёнок 🐣<br><br>
+  Я бы тебя любила, даже если бы ты был дождевым червём. Или овсянкой. Или попрыгуньей. Или даже оливкой. Или даже изюмом! Даже изюмом!
+  `,
+  
+  //12
+  `Владёныш-космёныш 🌌<br><br>
+  Я люблю тебя за то, что ты - моя Седьмая галактика.
+  Видимо, не случайно родилась в День космонавтики. Меня просто запустили в полёт к тебе!
+  `,
+  
+  //13
+  `Владик-наггетсевый пиратик 🏴‍☠️<br><br>
+  Я люблю тебя за то, что ты дерзко захватил моё сердце даже без карты сокровищ и подсказок Даши-путешественницы.
+  Даже когда между нами моря и океаны, твой компас любви всегда проложит путь и ты доплывешь ко мне!
+  `,
+  
+  //14
+  `Владик-молочный-шоколадик 🍰<br><br>
+  Я люблю тебя за то, что могу разделить с тобой радость от поедания шоколадного торта. И радость от всего остального! Ты всегда 
+  меня поддерживаешь и радуешься моим успехам. А я твоим!
+  `,
+  
+  //15
+  `Владелец-ревнивый перец 🌶️<br><br>
+  Я люблю тебя за твою ревнивую, собственническую сторону. 
+  Никогда не посмотрю ни на кого кроме тебя, но и тебе смотреть на других не разрешу! Хм!
+  `,
+  
+  //16
+  `Владёночек-милый поросёночек 🐷<br><br>
+  Я люблю тебя за твои милые стикеры и гифки, выражающие твои эмоции и чувства в переписке.
+  Например, забавные стикеры мышки, котят и, конечно же, гифку мистера делового хрюнделя!
+  `,
+  
+  //17
+  `Владёнок-стратегёнок 🏰<br><br>
+  Я люблю тебя за то, что ты хочешь увидеть, как я играю в Kingdom Rush.
+  Для меня это очень трогательно и ценно, что тебе важно разделить со мной даже твою любимую игру!
+  `,
+  
+  //18
+  `Владик-ягодный магнатик 🫐<br><br>
+  Я люблю тебя за твою щедрость! Даже в самом начале ты пришёл ко мне не с пустыми руками, а с сотней ягод.
+  Очень жду, когда мы сможем разделить их и съесть в каком-нибудь красивом фентезийном месте. Для меня ценно каждое твоё слово,
+  каждый подарок и каждый твой жест внимания согревает моё сердце!
+  `,
+  
+  //19
+  `Владёныш-Лизин заключёныш ⛓️<br><br>
+  Вы пожизненно приговорены быть приставленным к Лизёнышу! Вопросы? Что? Нужно было написать причину, почему Лизёныш любит Владёныша?
+  Отставить! Никаких причин! Причина - что это просто факт и тебе придётся принять его... как и приговор!
+  `,
+  
+  //20
+  `Владёнок-не-паучёнок 🪲<br><br>
+  Я люблю тебя за твою храбрость перед лицом всего на свете… кроме насекомых. И что мы можем разговаривать о совершенно, казалось бы, обычных
+  вещах, а потом резко оказывается, что сейчас 5 часов утра, а мы смотрим видео про топ австралийских опасных животных!
+  `,
+  
+  //21
+  `Владёныш-балансёныш ⚖️<br><br>
+  Я люблю тебя за то, что ты умеешь сочетать взрослую серьёзность и детскую непосредственность. 
+  Что мы можем всерьёз говорить по душам, но и подурачиться тоже любим. Ты мой серьёзный весельчак! Или весёлый... серьёзак?
+  `,
+  
+  //22
+  `Владчик-Аватарчик 💧🌪️🔥🌱<br><br>
+  Я люблю тебя за то, что ты умеешь держать баланс между силой и нежностью, между страстью и мягкостью. 
+  Что в тебе одновременно живут огонь, вода, воздух и земля - и каждая стихия по-своему тёплая и прекрасная.
+  `,
+  
+  //23
+  `Владёнок-молочнёнок 🥛<br><br>
+  Тебе нравится молоко, а мне нравишься ты, ведь ты - мой Млечный путь.
+  Самый светлый и прекрасный маршрут во Вселенной. Ты ярко светишься, ведёшь меня и всегда возвращаешь домой.
+  `,
+  
+  //24
+  `Владёнок-паркурёнок 🤸🏻<br><br>
+  Я люблю тебя за твою ловкость, быструю реакцию и смекалку. Как проворно проходишь паркур-пределы в Геншине.
+  Как ловко ты проходишь пиксельные яблоки, так же ловко ты ворвался в мою жизнь!
+  `,
+  
+  //25
+  `Владислав Валерьевич Маер!<br><br>
+  Просто хочу сказать, что люблю тебя за то, что ты есть.<br>
+  Люблю таким, какой ты весь есть.<br>
+  Я очень счастлива, что у меня есть ты.<br>
+  Нас связала фраза<br>
+  "Пусть каждая душа найдёт свой дом", верно?<br>
+  Так вот ты - мой дом, Владенька.
+  Спасибо, что ты есть!<br>
+  Крепко обнимаю и целую! Куда? В губы. Как? Ты знаешь!<br><br>
+  Твой Сладкий обЛИЗыш 🍭💖💕
+`
+  
+];
+  
+const modalBox=document.getElementById("modalBox");
+const closeModal=document.getElementById("closeModal");
+  
+let opened=0;
+const counter=document.getElementById("count");
+
+closeModal.onclick=()=>{
+modal.classList.remove("show");
+setTimeout(()=>modal.style.display="none",300);
+};
+
+reasons.forEach((text,i)=>{
+const card=document.createElement("div"); card.className="card"; card.textContent=i+1;
+for(let s=0;s<4;s++){const sp=document.createElement("div"); sp.className="sparkle"; sp.style.left=Math.random()*100+"%"; sp.style.top=Math.random()*100+"%"; card.appendChild(sp);}
+card.onclick=()=>{
+if(!card.classList.contains("opened")){
+opened++;
+counter.textContent=opened;
+}
+card.classList.add("opened");
+modal.style.display="flex"; modal.classList.add('show');
+modalText.innerHTML=`<b>Причина №${i+1}</b><br><br>${text}`;
+if(i<24) spawnHearts();
+if(i===24) starfallWithHearts();
+};
+grid.appendChild(card);
+});
+
+// Hearts
+function spawnHearts(){
+for(let j=0;j<10;j++){
+const h=document.createElement("div"); h.className="heart"; h.textContent="💖";
+h.style.left=window.innerWidth/2+"px"; h.style.top=window.innerHeight/2+"px";
+h.style.setProperty("--x",(Math.random()*300-150)+"px"); h.style.setProperty("--y",(Math.random()*-200)+"px");
+document.body.appendChild(h); setTimeout(()=>h.remove(),2000);
+}
+}
+
+// Starfall for 25th card
+function starfallWithHearts(){
+finalMsg.style.opacity=1;
+for(let i=0;i<40;i++){
+setTimeout(()=>{
+const star=document.createElement("div"); star.className="star";
+star.style.left=Math.random()*window.innerWidth+"px";
+star.style.top=Math.random()*window.innerHeight*0.4+"px";
+document.body.appendChild(star);
+let x=parseFloat(star.style.left),y=parseFloat(star.style.top);
+const angle=Math.random()*Math.PI/4-Math.PI/8,speed=2+Math.random()*3;
+const move=setInterval(()=>{x+=Math.cos(angle)*speed;y+=Math.sin(angle)*speed+1.5;star.style.left=x+"px";star.style.top=y+"px";if(y>window.innerHeight||x>window.innerWidth){clearInterval(move);star.remove();}},16);
+},Math.random()*2000);
+}
+// hearts
+for(let k=0;k<15;k++){
+setTimeout(()=>{
+const h=document.createElement("div"); h.className="heart"; h.textContent="💖";
+h.style.left=Math.random()*window.innerWidth+"px"; h.style.top=Math.random()*window.innerHeight*0.4+"px";
+h.style.setProperty("--x",(Math.random()*200-100)+"px"); h.style.setProperty("--y",(Math.random()*200+50)+"px");
+document.body.appendChild(h); setTimeout(()=>h.remove(),3000);
+},Math.random()*2000);}
+}
+  
+// Закрытие по клику вне окна
+modal.addEventListener("click", (e)=>{
+if(!modalBox.contains(e.target)){
+modal.classList.remove("show");
+setTimeout(()=>modal.style.display="none",300);
+}
+});
+
+// Закрытие по Esc
+document.addEventListener("keydown",(e)=>{
+if(e.key==="Escape"){
+modal.classList.remove("show");
+setTimeout(()=>modal.style.display="none",300);
+}
+});
+
+document.addEventListener("mousemove",e=>{
+document.body.style.setProperty("--mx", e.clientX+"px");
+document.body.style.setProperty("--my", e.clientY+"px");
+});
+
+let lastX = 0;
+let lastY = 0;
+
+document.addEventListener("mousemove", (e) => {
+const dx = e.clientX - lastX;
+const dy = e.clientY - lastY;
+
+lastX = e.clientX;
+lastY = e.clientY;
+
+// создаём звёздочки не всегда, чтобы не перегружать страницу
+if (Math.random() > 0.1) return;
+
+const star = document.createElement("div");
+star.className = "cursor-star";
+
+star.style.left = e.clientX + "px";
+star.style.top = e.clientY + "px";
+
+// противоположное направление движения
+const oppositeX = -dx * 4;
+const oppositeY = -dy * 4;
+
+star.style.setProperty("--dx", oppositeX + "px");
+star.style.setProperty("--dy", oppositeY + "px");
+
+document.body.appendChild(star);
+
+setTimeout(() => {
+star.remove();
+}, 600);
+});
+
+// Массив favicon с разными мерцающими звёздочками
+const favicons = [
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a3d'/%3E%3Cstop offset='50%25' stop-color='%237b5cff'/%3E%3Cstop offset='100%25' stop-color='%237ed3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23bg)' rx='15' ry='15'/%3E%3Ccircle cx='25' cy='30' r='4' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='20' r='3' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='70' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='65' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='50' r='3' fill='%23ffffff'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a3d'/%3E%3Cstop offset='50%25' stop-color='%237b5cff'/%3E%3Cstop offset='100%25' stop-color='%237ed3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23bg)' rx='15' ry='15'/%3E%3Ccircle cx='25' cy='30' r='5' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='20' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='70' r='4' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='65' r='3' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='50' r='4' fill='%23ffffff'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a3d'/%3E%3Cstop offset='50%25' stop-color='%237b5cff'/%3E%3Cstop offset='100%25' stop-color='%237ed3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23bg)' rx='15' ry='15'/%3E%3Ccircle cx='25' cy='30' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='20' r='4' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='70' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='65' r='4' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='50' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E",
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff8a3d'/%3E%3Cstop offset='50%25' stop-color='%237b5cff'/%3E%3Cstop offset='100%25' stop-color='%237ed3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23bg)' rx='15' ry='15'/%3E%3Ccircle cx='25' cy='30' r='5' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='20' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='70' r='4' fill='%23ffffff'/%3E%3Ccircle cx='35' cy='65' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='80' cy='50' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E"
+];
+
+let faviconIndex = 0;
+const link = document.createElement("link");
+link.rel = "icon";
+document.head.appendChild(link);
+
+// Меняем favicon каждые 400 мс для эффекта мерцания
+setInterval(() => {
+  link.href = favicons[faviconIndex];
+  faviconIndex = (faviconIndex + 1) % favicons.length;
+}, 400);
+
+</script>
+</body>
+</html>
